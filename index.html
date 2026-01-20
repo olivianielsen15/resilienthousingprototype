@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Your Affordable Home | Global Home Designer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🏠</span>
+                <span class="logo-text">GlobalHome<span class="accent">Designer</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#designer">Design</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+        <div class="hero">
+            <h1>Design Your Dream Affordable Home</h1>
+            <p>Create sustainable, culturally-inspired homes adapted to any climate and region</p>
+            <a href="#designer" class="cta-button">Start Designing</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="designer" class="designer-section">
+            <div class="designer-container">
+                <!-- Left Panel: Configuration -->
+                <div class="config-panel">
+                    <h2>Configure Your Home</h2>
+
+                    <!-- Step 1: Region Selection -->
+                    <div class="config-step" id="step-region">
+                        <h3><span class="step-number">1</span> Select Region</h3>
+                        <div class="region-grid">
+                            <button class="region-btn" data-region="africa">
+                                <span class="region-icon">🌍</span>
+                                <span>Africa</span>
+                            </button>
+                            <button class="region-btn" data-region="asia">
+                                <span class="region-icon">🌏</span>
+                                <span>Asia</span>
+                            </button>
+                            <button class="region-btn" data-region="europe">
+                                <span class="region-icon">🌍</span>
+                                <span>Europe</span>
+                            </button>
+                            <button class="region-btn" data-region="north-america">
+                                <span class="region-icon">🌎</span>
+                                <span>North America</span>
+                            </button>
+                            <button class="region-btn" data-region="south-america">
+                                <span class="region-icon">🌎</span>
+                                <span>South America</span>
+                            </button>
+                            <button class="region-btn" data-region="oceania">
+                                <span class="region-icon">🌏</span>
+                                <span>Oceania</span>
+                            </button>
+                            <button class="region-btn" data-region="middle-east">
+                                <span class="region-icon">🏜️</span>
+                                <span>Middle East</span>
+                            </button>
+                            <button class="region-btn" data-region="southeast-asia">
+                                <span class="region-icon">🌴</span>
+                                <span>Southeast Asia</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Climate Selection -->
+                    <div class="config-step" id="step-climate">
+                        <h3><span class="step-number">2</span> Select Climate</h3>
+                        <div class="climate-grid">
+                            <button class="climate-btn" data-climate="tropical">
+                                <span class="climate-icon">🌴</span>
+                                <span>Tropical</span>
+                                <small>Hot & humid year-round</small>
+                            </button>
+                            <button class="climate-btn" data-climate="arid">
+                                <span class="climate-icon">🏜️</span>
+                                <span>Arid/Desert</span>
+                                <small>Hot days, cool nights</small>
+                            </button>
+                            <button class="climate-btn" data-climate="temperate">
+                                <span class="climate-icon">🌳</span>
+                                <span>Temperate</span>
+                                <small>Mild with four seasons</small>
+                            </button>
+                            <button class="climate-btn" data-climate="continental">
+                                <span class="climate-icon">❄️</span>
+                                <span>Continental</span>
+                                <small>Hot summers, cold winters</small>
+                            </button>
+                            <button class="climate-btn" data-climate="mediterranean">
+                                <span class="climate-icon">☀️</span>
+                                <span>Mediterranean</span>
+                                <small>Dry summers, mild winters</small>
+                            </button>
+                            <button class="climate-btn" data-climate="monsoon">
+                                <span class="climate-icon">🌧️</span>
+                                <span>Monsoon</span>
+                                <small>Seasonal heavy rains</small>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Cultural Style -->
+                    <div class="config-step" id="step-culture">
+                        <h3><span class="step-number">3</span> Cultural Style</h3>
+                        <div class="culture-grid">
+                            <button class="culture-btn" data-culture="modern-minimal">
+                                <span>Modern Minimal</span>
+                            </button>
+                            <button class="culture-btn" data-culture="traditional">
+                                <span>Traditional</span>
+                            </button>
+                            <button class="culture-btn" data-culture="eco-fusion">
+                                <span>Eco-Fusion</span>
+                            </button>
+                            <button class="culture-btn" data-culture="indigenous">
+                                <span>Indigenous</span>
+                            </button>
+                            <button class="culture-btn" data-culture="colonial">
+                                <span>Colonial</span>
+                            </button>
+                            <button class="culture-btn" data-culture="contemporary">
+                                <span>Contemporary</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Home Size -->
+                    <div class="config-step" id="step-size">
+                        <h3><span class="step-number">4</span> Home Size</h3>
+                        <div class="size-options">
+                            <label class="size-option">
+                                <input type="radio" name="size" value="small" checked>
+                                <span class="size-card">
+                                    <strong>Small</strong>
+                                    <span>40-60 m² (430-645 ft²)</span>
+                                    <span class="size-rooms">1-2 rooms</span>
+                                </span>
+                            </label>
+                            <label class="size-option">
+                                <input type="radio" name="size" value="medium">
+                                <span class="size-card">
+                                    <strong>Medium</strong>
+                                    <span>60-100 m² (645-1076 ft²)</span>
+                                    <span class="size-rooms">2-3 rooms</span>
+                                </span>
+                            </label>
+                            <label class="size-option">
+                                <input type="radio" name="size" value="large">
+                                <span class="size-card">
+                                    <strong>Large</strong>
+                                    <span>100-150 m² (1076-1614 ft²)</span>
+                                    <span class="size-rooms">3-4 rooms</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Features -->
+                    <div class="config-step" id="step-features">
+                        <h3><span class="step-number">5</span> Features & Materials</h3>
+                        <div class="features-grid">
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="feature" value="solar">
+                                <span class="feature-card">
+                                    <span class="feature-icon">☀️</span>
+                                    <span>Solar Panels</span>
+                                </span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="feature" value="rainwater">
+                                <span class="feature-card">
+                                    <span class="feature-icon">💧</span>
+                                    <span>Rainwater Harvest</span>
+                                </span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="feature" value="natural-ventilation">
+                                <span class="feature-card">
+                                    <span class="feature-icon">🌬️</span>
+                                    <span>Natural Ventilation</span>
+                                </span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="feature" value="green-roof">
+                                <span class="feature-card">
+                                    <span class="feature-icon">🌿</span>
+                                    <span>Green Roof</span>
+                                </span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="feature" value="thermal-mass">
+                                <span class="feature-card">
+                                    <span class="feature-icon">🧱</span>
+                                    <span>Thermal Mass</span>
+                                </span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="feature" value="composting">
+                                <span class="feature-card">
+                                    <span class="feature-icon">♻️</span>
+                                    <span>Composting Toilet</span>
+                                </span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="feature" value="veranda">
+                                <span class="feature-card">
+                                    <span class="feature-icon">🏡</span>
+                                    <span>Covered Veranda</span>
+                                </span>
+                            </label>
+                            <label class="feature-checkbox">
+                                <input type="checkbox" name="feature" value="courtyard">
+                                <span class="feature-card">
+                                    <span class="feature-icon">🌺</span>
+                                    <span>Inner Courtyard</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Step 6: Materials -->
+                    <div class="config-step" id="step-materials">
+                        <h3><span class="step-number">6</span> Primary Building Material</h3>
+                        <div class="material-options">
+                            <label class="material-option">
+                                <input type="radio" name="material" value="earth" checked>
+                                <span class="material-card">
+                                    <span class="material-icon">🏺</span>
+                                    <strong>Earth/Adobe</strong>
+                                    <span>Sustainable, excellent thermal mass</span>
+                                </span>
+                            </label>
+                            <label class="material-option">
+                                <input type="radio" name="material" value="bamboo">
+                                <span class="material-card">
+                                    <span class="material-icon">🎋</span>
+                                    <strong>Bamboo</strong>
+                                    <span>Fast-growing, flexible, strong</span>
+                                </span>
+                            </label>
+                            <label class="material-option">
+                                <input type="radio" name="material" value="timber">
+                                <span class="material-card">
+                                    <span class="material-icon">🪵</span>
+                                    <strong>Timber</strong>
+                                    <span>Traditional, renewable, warm</span>
+                                </span>
+                            </label>
+                            <label class="material-option">
+                                <input type="radio" name="material" value="recycled">
+                                <span class="material-card">
+                                    <span class="material-icon">♻️</span>
+                                    <strong>Recycled Materials</strong>
+                                    <span>Eco-friendly, unique character</span>
+                                </span>
+                            </label>
+                            <label class="material-option">
+                                <input type="radio" name="material" value="concrete">
+                                <span class="material-card">
+                                    <span class="material-icon">🏗️</span>
+                                    <strong>Concrete Block</strong>
+                                    <span>Durable, widely available</span>
+                                </span>
+                            </label>
+                            <label class="material-option">
+                                <input type="radio" name="material" value="stone">
+                                <span class="material-card">
+                                    <span class="material-icon">🪨</span>
+                                    <strong>Local Stone</strong>
+                                    <span>Timeless, excellent insulation</span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Preview -->
+                <div class="preview-panel">
+                    <div class="preview-header">
+                        <h2>Your Home Preview</h2>
+                        <button class="randomize-btn" id="randomize">🎲 Randomize</button>
+                    </div>
+
+                    <div class="home-preview" id="home-preview">
+                        <div class="home-visual">
+                            <div class="sky" id="sky"></div>
+                            <div class="landscape" id="landscape"></div>
+                            <div class="house-container" id="house-container">
+                                <div class="house" id="house">
+                                    <div class="roof" id="roof"></div>
+                                    <div class="roof-accent" id="roof-accent"></div>
+                                    <div class="walls" id="walls">
+                                        <div class="window window-left"></div>
+                                        <div class="door"></div>
+                                        <div class="window window-right"></div>
+                                    </div>
+                                    <div class="foundation" id="foundation"></div>
+                                    <div class="features-visual" id="features-visual"></div>
+                                </div>
+                            </div>
+                            <div class="ground" id="ground"></div>
+                        </div>
+                    </div>
+
+                    <div class="home-summary">
+                        <h3>Design Summary</h3>
+                        <div class="summary-grid">
+                            <div class="summary-item">
+                                <span class="summary-label">Region</span>
+                                <span class="summary-value" id="summary-region">Not selected</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Climate</span>
+                                <span class="summary-value" id="summary-climate">Not selected</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Style</span>
+                                <span class="summary-value" id="summary-culture">Not selected</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Size</span>
+                                <span class="summary-value" id="summary-size">Small</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Material</span>
+                                <span class="summary-value" id="summary-material">Earth/Adobe</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Features</span>
+                                <span class="summary-value" id="summary-features">None selected</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cost-estimate">
+                        <h3>Estimated Cost</h3>
+                        <div class="cost-display">
+                            <div class="cost-range">
+                                <span class="cost-low" id="cost-low">$3,000</span>
+                                <span class="cost-separator">-</span>
+                                <span class="cost-high" id="cost-high">$8,000</span>
+                            </div>
+                            <p class="cost-note">*Costs vary based on local labor and material prices</p>
+                        </div>
+                        <div class="cost-breakdown" id="cost-breakdown">
+                            <div class="cost-item">
+                                <span>Base Structure</span>
+                                <span id="cost-base">$2,500</span>
+                            </div>
+                            <div class="cost-item">
+                                <span>Materials</span>
+                                <span id="cost-materials">$1,500</span>
+                            </div>
+                            <div class="cost-item">
+                                <span>Features</span>
+                                <span id="cost-features">$0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="climate-tips" id="climate-tips">
+                        <h3>Climate-Specific Tips</h3>
+                        <ul id="tips-list">
+                            <li>Select a climate to see recommendations</li>
+                        </ul>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" id="save-design">💾 Save Design</button>
+                        <button class="btn-secondary" id="share-design">🔗 Share</button>
+                        <button class="btn-secondary" id="download-pdf">📄 Download PDF</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="gallery-section">
+            <h2>Inspiration Gallery</h2>
+            <p class="gallery-subtitle">Explore affordable housing designs from around the world</p>
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Gallery items populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="about-content">
+                <h2>About Global Home Designer</h2>
+                <p>We believe everyone deserves a safe, comfortable, and affordable home. Our mission is to democratize home design by providing free tools and knowledge to create sustainable housing adapted to any environment.</p>
+
+                <div class="principles">
+                    <div class="principle">
+                        <span class="principle-icon">🌍</span>
+                        <h3>Locally Adapted</h3>
+                        <p>Designs that respect local climates, materials, and building traditions</p>
+                    </div>
+                    <div class="principle">
+                        <span class="principle-icon">💰</span>
+                        <h3>Affordable</h3>
+                        <p>Cost-effective solutions using accessible materials and simple techniques</p>
+                    </div>
+                    <div class="principle">
+                        <span class="principle-icon">🌱</span>
+                        <h3>Sustainable</h3>
+                        <p>Eco-friendly approaches that minimize environmental impact</p>
+                    </div>
+                    <div class="principle">
+                        <span class="principle-icon">🏗️</span>
+                        <h3>Buildable</h3>
+                        <p>Designs that can be constructed with local skills and resources</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>GlobalHomeDesigner</h4>
+                <p>Making affordable, sustainable housing accessible to everyone.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#designer">Home Designer</a></li>
+                    <li><a href="#gallery">Inspiration Gallery</a></li>
+                    <li><a href="#about">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Learn More</h4>
+                <ul>
+                    <li><a href="#">Building Guides</a></li>
+                    <li><a href="#">Material Database</a></li>
+                    <li><a href="#">Community Projects</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 GlobalHomeDesigner. Open source and free to use.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
