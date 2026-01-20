@@ -500,53 +500,66 @@ function updateClimateTips(climate) {
 
 function updatePreview() {
     // Update sky based on climate
-    const sceneSky = document.getElementById('scene-sky');
-    if (sceneSky) {
-        sceneSky.className = 'scene-sky';
+    const photoSky = document.getElementById('photo-sky');
+    if (photoSky) {
+        photoSky.className = 'photo-sky';
         if (currentDesign.climate) {
-            sceneSky.classList.add(currentDesign.climate);
+            photoSky.classList.add(currentDesign.climate);
         }
     }
 
     // Update ground based on climate
-    const sceneGround = document.getElementById('scene-ground');
-    if (sceneGround) {
-        sceneGround.className = 'scene-ground';
+    const photoGround = document.getElementById('photo-ground');
+    if (photoGround) {
+        photoGround.className = 'photo-ground';
         if (currentDesign.climate) {
-            sceneGround.classList.add(currentDesign.climate);
+            photoGround.classList.add(currentDesign.climate);
         }
     }
 
     // Update house size
-    const sceneHouse = document.getElementById('scene-house');
-    if (sceneHouse) {
-        sceneHouse.className = 'scene-house';
-        sceneHouse.classList.add(currentDesign.size);
+    const photoHouse = document.getElementById('photo-house');
+    if (photoHouse) {
+        photoHouse.className = 'photo-house';
+        photoHouse.classList.add(currentDesign.size);
     }
 
     // Update wall material
-    const houseWalls = document.getElementById('house-walls');
-    if (houseWalls) {
-        houseWalls.className = 'house-walls';
-        houseWalls.classList.add(currentDesign.material);
+    const buildingWalls = document.getElementById('building-walls');
+    if (buildingWalls) {
+        buildingWalls.className = 'building-walls';
+        buildingWalls.classList.add(currentDesign.material);
     }
 
     // Update roof material
-    const roofMain = document.querySelector('.roof-main');
-    if (roofMain) {
-        roofMain.className = 'roof-main';
-        roofMain.classList.add(currentDesign.material);
+    const buildingRoof = document.getElementById('building-roof');
+    if (buildingRoof) {
+        buildingRoof.className = 'building-roof';
+        buildingRoof.classList.add(currentDesign.material);
     }
 
     // Update vegetation based on climate
-    const sceneVegetation = document.getElementById('scene-vegetation');
-    if (sceneVegetation) {
+    const photoVegetation = document.getElementById('photo-vegetation');
+    if (photoVegetation) {
+        photoVegetation.className = 'photo-vegetation';
+        if (currentDesign.climate) {
+            photoVegetation.classList.add(currentDesign.climate);
+        }
         if (currentDesign.climate === 'arid') {
-            sceneVegetation.style.opacity = '0.3';
+            photoVegetation.style.opacity = '0.4';
         } else if (currentDesign.climate === 'tropical' || currentDesign.climate === 'monsoon') {
-            sceneVegetation.style.opacity = '1';
+            photoVegetation.style.opacity = '1';
         } else {
-            sceneVegetation.style.opacity = '0.8';
+            photoVegetation.style.opacity = '0.85';
+        }
+    }
+
+    // Update photo filter based on climate
+    const photoFilter = document.getElementById('photo-filter');
+    if (photoFilter) {
+        photoFilter.className = 'photo-filter';
+        if (currentDesign.climate) {
+            photoFilter.classList.add(currentDesign.climate);
         }
     }
 
@@ -555,7 +568,7 @@ function updatePreview() {
 }
 
 function updateHouseFeatures() {
-    const featuresContainer = document.getElementById('house-features');
+    const featuresContainer = document.getElementById('building-features');
     if (!featuresContainer) return;
 
     // Clear existing features
@@ -565,45 +578,181 @@ function updateHouseFeatures() {
     if (currentDesign.features.includes('solar')) {
         const solar = document.createElement('div');
         solar.className = 'feature-solar';
+        solar.style.cssText = `
+            position: absolute;
+            top: -50px;
+            right: 15px;
+            width: 55px;
+            height: 32px;
+            background: linear-gradient(135deg, #1565C0 0%, #1976D2 50%, #2196F3 100%);
+            border: 2px solid #0D47A1;
+            border-radius: 2px;
+            transform: skewY(-15deg);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        `;
+        const grid = document.createElement('div');
+        grid.style.cssText = `
+            position: absolute;
+            inset: 3px;
+            background:
+                repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(13,71,161,0.5) 10px, rgba(13,71,161,0.5) 11px),
+                repeating-linear-gradient(0deg, transparent, transparent 8px, rgba(13,71,161,0.5) 8px, rgba(13,71,161,0.5) 9px);
+        `;
+        const shine = document.createElement('div');
+        shine.style.cssText = `
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.35) 0%, transparent 100%);
+        `;
+        solar.appendChild(grid);
+        solar.appendChild(shine);
         featuresContainer.appendChild(solar);
     }
 
     // Add green roof
     if (currentDesign.features.includes('green-roof')) {
         const greenRoof = document.createElement('div');
-        greenRoof.className = 'feature-greenroof';
+        greenRoof.style.cssText = `
+            position: absolute;
+            top: -52px;
+            left: 25px;
+            right: 25px;
+            height: 18px;
+            background: linear-gradient(90deg, #4CAF50 0%, #66BB6A 30%, #81C784 50%, #66BB6A 70%, #4CAF50 100%);
+            border-radius: 12px 12px 0 0;
+            box-shadow: inset 0 -4px 8px rgba(0,0,0,0.2);
+        `;
+        const bush1 = document.createElement('div');
+        bush1.style.cssText = `
+            position: absolute;
+            top: -6px;
+            left: 15%;
+            width: 18%;
+            height: 14px;
+            background: radial-gradient(ellipse, #81C784 0%, #4CAF50 100%);
+            border-radius: 50%;
+        `;
+        const bush2 = document.createElement('div');
+        bush2.style.cssText = `
+            position: absolute;
+            top: -9px;
+            right: 20%;
+            width: 22%;
+            height: 17px;
+            background: radial-gradient(ellipse, #A5D6A7 0%, #66BB6A 100%);
+            border-radius: 50%;
+        `;
+        greenRoof.appendChild(bush1);
+        greenRoof.appendChild(bush2);
         featuresContainer.appendChild(greenRoof);
     }
 
     // Add veranda
     if (currentDesign.features.includes('veranda')) {
         const veranda = document.createElement('div');
-        veranda.className = 'feature-veranda';
+        veranda.style.cssText = `
+            position: absolute;
+            bottom: 14px;
+            left: -25px;
+            right: -25px;
+            height: 35px;
+            background: linear-gradient(180deg, rgba(141,110,99,0.95) 0%, rgba(109,76,65,0.95) 100%);
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+        `;
+        const verandaRoof = document.createElement('div');
+        verandaRoof.style.cssText = `
+            position: absolute;
+            top: -22px;
+            left: 0;
+            right: 0;
+            height: 22px;
+            background: linear-gradient(180deg, #8D6E63 0%, #795548 100%);
+            clip-path: polygon(0% 100%, 50% 0%, 100% 100%);
+        `;
+        veranda.appendChild(verandaRoof);
         featuresContainer.appendChild(veranda);
     }
 
     // Add rainwater collection
     if (currentDesign.features.includes('rainwater')) {
         const rainwater = document.createElement('div');
-        rainwater.className = 'feature-rainwater';
+        rainwater.style.cssText = `
+            position: absolute;
+            bottom: 18px;
+            right: -35px;
+            width: 22px;
+            height: 38px;
+            background: linear-gradient(180deg, #42A5F5 0%, #1E88E5 50%, #1565C0 100%);
+            border-radius: 3px 3px 10px 10px;
+            border: 2px solid #0D47A1;
+            box-shadow: 3px 3px 8px rgba(0,0,0,0.25);
+        `;
+        const waterLevel = document.createElement('div');
+        waterLevel.style.cssText = `
+            position: absolute;
+            top: 5px;
+            left: 4px;
+            right: 4px;
+            height: 10px;
+            background: linear-gradient(180deg, #64B5F6 0%, #42A5F5 100%);
+            border-radius: 2px;
+        `;
+        const pipe = document.createElement('div');
+        pipe.style.cssText = `
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 18px;
+            background: linear-gradient(90deg, #757575 0%, #9E9E9E 50%, #757575 100%);
+            border-radius: 2px;
+        `;
+        rainwater.appendChild(waterLevel);
+        rainwater.appendChild(pipe);
         featuresContainer.appendChild(rainwater);
     }
 
-    // Add courtyard indicator (shown as garden near house)
+    // Add courtyard indicator (shown as garden area)
     if (currentDesign.features.includes('courtyard')) {
         const courtyard = document.createElement('div');
-        courtyard.className = 'feature-courtyard';
         courtyard.style.cssText = `
             position: absolute;
-            bottom: -5px;
+            bottom: -8px;
             left: 50%;
             transform: translateX(-50%);
-            width: 60px;
-            height: 10px;
-            background: linear-gradient(90deg, #4CAF50 0%, #81C784 50%, #4CAF50 100%);
+            width: 70px;
+            height: 14px;
+            background: radial-gradient(ellipse, #66BB6A 0%, #4CAF50 60%, #388E3C 100%);
             border-radius: 50%;
-            box-shadow: inset 0 -2px 4px rgba(0,0,0,0.2);
+            box-shadow: inset 0 -3px 6px rgba(0,0,0,0.2);
         `;
+        const flower1 = document.createElement('div');
+        flower1.style.cssText = `
+            position: absolute;
+            top: -4px;
+            left: 20%;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #FF8A80 0%, #F44336 100%);
+            border-radius: 50%;
+        `;
+        const flower2 = document.createElement('div');
+        flower2.style.cssText = `
+            position: absolute;
+            top: -3px;
+            right: 25%;
+            width: 7px;
+            height: 7px;
+            background: radial-gradient(circle, #FFE082 0%, #FFC107 100%);
+            border-radius: 50%;
+        `;
+        courtyard.appendChild(flower1);
+        courtyard.appendChild(flower2);
         featuresContainer.appendChild(courtyard);
     }
 
@@ -612,51 +761,67 @@ function updateHouseFeatures() {
         const thermalLeft = document.createElement('div');
         thermalLeft.style.cssText = `
             position: absolute;
-            bottom: 12px;
-            left: -8px;
-            width: 10px;
-            height: 75px;
+            bottom: 14px;
+            left: -10px;
+            width: 12px;
+            height: 78px;
             background: linear-gradient(90deg, #8D6E63 0%, #A1887F 100%);
-            border-radius: 2px 0 0 2px;
-            box-shadow: -2px 0 4px rgba(0,0,0,0.2);
+            border-radius: 3px 0 0 3px;
+            box-shadow: -3px 0 6px rgba(0,0,0,0.2);
         `;
         const thermalRight = document.createElement('div');
         thermalRight.style.cssText = `
             position: absolute;
-            bottom: 12px;
-            right: -8px;
-            width: 10px;
-            height: 75px;
+            bottom: 14px;
+            right: -10px;
+            width: 12px;
+            height: 78px;
             background: linear-gradient(90deg, #A1887F 0%, #8D6E63 100%);
-            border-radius: 0 2px 2px 0;
-            box-shadow: 2px 0 4px rgba(0,0,0,0.2);
+            border-radius: 0 3px 3px 0;
+            box-shadow: 3px 0 6px rgba(0,0,0,0.2);
         `;
         featuresContainer.appendChild(thermalLeft);
         featuresContainer.appendChild(thermalRight);
     }
 
-    // Add natural ventilation (louvers on windows)
+    // Add natural ventilation (vents near roof)
     if (currentDesign.features.includes('natural-ventilation')) {
-        const windows = document.querySelectorAll('.window-glass');
-        windows.forEach(glass => {
-            const louvers = document.createElement('div');
-            louvers.style.cssText = `
-                position: absolute;
-                top: 0;
-                left: 0;
-                right: 0;
-                bottom: 0;
-                background: repeating-linear-gradient(
-                    0deg,
-                    transparent,
-                    transparent 4px,
-                    rgba(93, 64, 55, 0.4) 4px,
-                    rgba(93, 64, 55, 0.4) 6px
-                );
-                pointer-events: none;
-            `;
-            glass.appendChild(louvers);
-        });
+        const ventLeft = document.createElement('div');
+        ventLeft.style.cssText = `
+            position: absolute;
+            bottom: 75px;
+            left: 8px;
+            width: 25px;
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                #5D4037 0px,
+                #5D4037 3px,
+                #37474F 3px,
+                #37474F 5px
+            );
+            border-radius: 2px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+        `;
+        const ventRight = document.createElement('div');
+        ventRight.style.cssText = `
+            position: absolute;
+            bottom: 75px;
+            right: 8px;
+            width: 25px;
+            height: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                #5D4037 0px,
+                #5D4037 3px,
+                #37474F 3px,
+                #37474F 5px
+            );
+            border-radius: 2px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+        `;
+        featuresContainer.appendChild(ventLeft);
+        featuresContainer.appendChild(ventRight);
     }
 
     // Add composting indicator
@@ -664,25 +829,37 @@ function updateHouseFeatures() {
         const composting = document.createElement('div');
         composting.style.cssText = `
             position: absolute;
-            bottom: 15px;
-            left: -35px;
-            width: 18px;
-            height: 22px;
+            bottom: 18px;
+            left: -40px;
+            width: 20px;
+            height: 25px;
             background: linear-gradient(180deg, #6D4C41 0%, #5D4037 100%);
-            border-radius: 3px;
-            box-shadow: 2px 2px 4px rgba(0,0,0,0.25);
+            border-radius: 4px;
+            box-shadow: 3px 3px 6px rgba(0,0,0,0.25);
         `;
         const lid = document.createElement('div');
         lid.style.cssText = `
             position: absolute;
-            top: -3px;
-            left: -2px;
-            right: -2px;
-            height: 5px;
+            top: -4px;
+            left: -3px;
+            right: -3px;
+            height: 7px;
             background: linear-gradient(180deg, #8D6E63 0%, #6D4C41 100%);
+            border-radius: 3px;
+        `;
+        const handle = document.createElement('div');
+        handle.style.cssText = `
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 4px;
+            background: #5D4037;
             border-radius: 2px;
         `;
         composting.appendChild(lid);
+        composting.appendChild(handle);
         featuresContainer.appendChild(composting);
     }
 }

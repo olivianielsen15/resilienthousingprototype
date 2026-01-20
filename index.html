@@ -293,68 +293,134 @@
                     </div>
 
                     <div class="home-preview" id="home-preview">
-                        <!-- Realistic Home Preview - Photo-style rendering -->
-                        <div class="realistic-scene" id="realistic-scene">
-                            <div class="scene-sky" id="scene-sky"></div>
-                            <div class="scene-mountains" id="scene-mountains"></div>
-                            <div class="scene-ground" id="scene-ground"></div>
-                            <div class="scene-house" id="scene-house">
-                                <div class="house-shadow"></div>
-                                <div class="house-structure" id="house-structure">
-                                    <div class="house-foundation" id="house-foundation"></div>
-                                    <div class="house-walls" id="house-walls">
-                                        <div class="wall-texture" id="wall-texture"></div>
-                                        <div class="wall-shadow-left"></div>
-                                        <div class="wall-shadow-bottom"></div>
+                        <!-- Photorealistic Home Preview -->
+                        <div class="photo-scene" id="photo-scene">
+                            <!-- Sky layer with photo-realistic gradient -->
+                            <div class="photo-sky" id="photo-sky">
+                                <div class="sky-gradient"></div>
+                                <div class="sun-glow" id="sun-glow"></div>
+                                <div class="cloud cloud-1"></div>
+                                <div class="cloud cloud-2"></div>
+                                <div class="cloud cloud-3"></div>
+                                <div class="atmospheric-haze"></div>
+                            </div>
+
+                            <!-- Landscape with depth -->
+                            <div class="photo-landscape" id="photo-landscape">
+                                <div class="distant-hills"></div>
+                                <div class="mid-hills"></div>
+                            </div>
+
+                            <!-- Ground with realistic grass texture -->
+                            <div class="photo-ground" id="photo-ground">
+                                <div class="grass-texture"></div>
+                                <div class="grass-highlights"></div>
+                                <div class="ground-shadow"></div>
+                            </div>
+
+                            <!-- Realistic House -->
+                            <div class="photo-house" id="photo-house">
+                                <!-- House drop shadow on ground -->
+                                <div class="building-shadow"></div>
+
+                                <!-- Main structure -->
+                                <div class="building" id="building">
+                                    <!-- Foundation with stone texture -->
+                                    <div class="building-foundation"></div>
+
+                                    <!-- Walls with realistic material -->
+                                    <div class="building-walls" id="building-walls">
+                                        <div class="wall-main"></div>
+                                        <div class="wall-ambient-occlusion"></div>
+                                        <div class="wall-light-gradient"></div>
                                     </div>
-                                    <div class="house-roof" id="house-roof">
-                                        <div class="roof-main" id="roof-main"></div>
-                                        <div class="roof-edge"></div>
-                                        <div class="roof-shadow"></div>
+
+                                    <!-- Roof with shingles/tiles effect -->
+                                    <div class="building-roof" id="building-roof">
+                                        <div class="roof-surface"></div>
+                                        <div class="roof-highlight"></div>
+                                        <div class="roof-shadow-edge"></div>
+                                        <div class="roof-overhang"></div>
                                     </div>
-                                    <div class="house-windows" id="house-windows">
-                                        <div class="window window-left">
-                                            <div class="window-frame">
-                                                <div class="window-glass">
-                                                    <div class="window-reflection"></div>
-                                                </div>
-                                                <div class="window-divider-v"></div>
-                                                <div class="window-divider-h"></div>
+
+                                    <!-- Realistic windows -->
+                                    <div class="building-windows">
+                                        <div class="realistic-window window-l">
+                                            <div class="window-outer-frame"></div>
+                                            <div class="window-inner">
+                                                <div class="window-pane pane-tl"></div>
+                                                <div class="window-pane pane-tr"></div>
+                                                <div class="window-pane pane-bl"></div>
+                                                <div class="window-pane pane-br"></div>
+                                                <div class="window-mullion-v"></div>
+                                                <div class="window-mullion-h"></div>
                                             </div>
-                                            <div class="window-sill"></div>
+                                            <div class="window-ledge"></div>
                                         </div>
-                                        <div class="window window-right">
-                                            <div class="window-frame">
-                                                <div class="window-glass">
-                                                    <div class="window-reflection"></div>
-                                                </div>
-                                                <div class="window-divider-v"></div>
-                                                <div class="window-divider-h"></div>
+                                        <div class="realistic-window window-r">
+                                            <div class="window-outer-frame"></div>
+                                            <div class="window-inner">
+                                                <div class="window-pane pane-tl"></div>
+                                                <div class="window-pane pane-tr"></div>
+                                                <div class="window-pane pane-bl"></div>
+                                                <div class="window-pane pane-br"></div>
+                                                <div class="window-mullion-v"></div>
+                                                <div class="window-mullion-h"></div>
                                             </div>
-                                            <div class="window-sill"></div>
+                                            <div class="window-ledge"></div>
                                         </div>
                                     </div>
-                                    <div class="house-door" id="house-door">
-                                        <div class="door-frame">
-                                            <div class="door-panel">
-                                                <div class="door-panel-top"></div>
-                                                <div class="door-panel-bottom"></div>
-                                                <div class="door-handle"></div>
-                                            </div>
+
+                                    <!-- Realistic door -->
+                                    <div class="building-door">
+                                        <div class="door-outer-frame"></div>
+                                        <div class="door-surface">
+                                            <div class="door-panel-upper"></div>
+                                            <div class="door-panel-lower"></div>
+                                            <div class="door-knob"></div>
+                                            <div class="door-knob-shadow"></div>
                                         </div>
-                                        <div class="door-step"></div>
+                                        <div class="door-threshold"></div>
+                                        <div class="porch-step step-1"></div>
+                                        <div class="porch-step step-2"></div>
                                     </div>
-                                    <div class="house-features" id="house-features"></div>
+
+                                    <!-- Features overlay -->
+                                    <div class="building-features" id="building-features"></div>
                                 </div>
                             </div>
-                            <div class="scene-vegetation" id="scene-vegetation">
-                                <div class="tree tree-left" id="tree-left"></div>
-                                <div class="tree tree-right" id="tree-right"></div>
-                                <div class="bush bush-1"></div>
-                                <div class="bush bush-2"></div>
-                                <div class="bush bush-3"></div>
+
+                            <!-- Vegetation with natural look -->
+                            <div class="photo-vegetation" id="photo-vegetation">
+                                <div class="photo-tree tree-l">
+                                    <div class="trunk"></div>
+                                    <div class="foliage foliage-1"></div>
+                                    <div class="foliage foliage-2"></div>
+                                    <div class="foliage foliage-3"></div>
+                                    <div class="tree-shadow"></div>
+                                </div>
+                                <div class="photo-tree tree-r">
+                                    <div class="trunk"></div>
+                                    <div class="foliage foliage-1"></div>
+                                    <div class="foliage foliage-2"></div>
+                                    <div class="foliage foliage-3"></div>
+                                    <div class="tree-shadow"></div>
+                                </div>
+                                <div class="shrub shrub-1"></div>
+                                <div class="shrub shrub-2"></div>
+                                <div class="shrub shrub-3"></div>
+                                <div class="shrub shrub-4"></div>
                             </div>
-                            <div class="scene-path" id="scene-path"></div>
+
+                            <!-- Walkway -->
+                            <div class="photo-walkway" id="photo-walkway">
+                                <div class="walkway-surface"></div>
+                                <div class="walkway-edge-l"></div>
+                                <div class="walkway-edge-r"></div>
+                            </div>
+
+                            <!-- Photo filter overlay -->
+                            <div class="photo-filter" id="photo-filter"></div>
                         </div>
                     </div>
 
